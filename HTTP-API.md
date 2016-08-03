@@ -120,3 +120,39 @@ url (string)
 ```
 curl -i http://127.0.0.1:8001/spider -X POST -H 'Content-type: application/json' -d '{"url": "https://stacktitan.com"}'
 ```
+
+#### GET /jar
+Get the contents of burp's cookie jar.
+
+```
+curl -i http://127.0.0.1:8001/jar
+HTTP/1.1 200 OK
+Date: Wed, 03 Aug 2016 14:48:13 GMT
+Content-Type: application/json; charset=UTF8
+Transfer-Encoding: chunked
+Server: Jetty(9.3.z-SNAPSHOT)
+
+[]
+```
+
+#### POST /jar
+Add a cookie to burp's cookie jar.
+
+Required fields:
+```
+domain (string)
+expiration (string)
+path (string)
+name (string)
+value (string)
+```
+```
+curl -i http://127.0.0.1:8001/jar -X POST -H 'Content-type: application/json' -d '{"domain": "stacktitan.com", "expiration":"Oct 15, 2014 9:09:44 AM","name":"SID","value":"192891pj2ijf90u129", "path": "/"}'
+HTTP/1.1 201 Created
+Date: Wed, 03 Aug 2016 14:51:09 GMT
+Content-Type: application/json; charset=UTF8
+Transfer-Encoding: chunked
+Server: Jetty(9.3.z-SNAPSHOT)
+
+{"domain":"stacktitan.com","expiration":"Oct 15, 2014 9:09:44 AM","path":"/","name":"SID","value":"192891pj2ijf90u129"}
+```
