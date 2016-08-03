@@ -1,1 +1,114 @@
-Blah blah
+#### GET /ping
+Returns 'PONG' if API is up
+```
+$ curl -i http://127.0.0.1:8001/ping
+HTTP/1.1 200 OK
+Date: Wed, 03 Aug 2016 07:45:37 GMT
+Content-Type: application/json; charset=UTF8
+Transfer-Encoding: chunked
+Server: Jetty(9.3.z-SNAPSHOT)
+
+PONG
+```
+
+#### GET /scope/:url
+Identify is a URL is in burp's scope, url should be a base64 encoded URL. The response will be 200 for a URL that is in burp's current scope and 404 for one that is not.
+```
+$ curl -i http://127.0.0.1:8001/scope/aHR0cHM6Ly9zdGFja3RpdGFuLmNvbQ\=\=
+HTTP/1.1 404 Not Found
+Date: Wed, 03 Aug 2016 07:47:59 GMT
+Content-Type: application/json; charset=UTF8
+Transfer-Encoding: chunked
+Server: Jetty(9.3.z-SNAPSHOT)
+
+{"is_in_scope":false}
+```
+
+#### POST /scope
+Adds the provided URL to burp's scope.
+
+Required Fields:
+```
+url(string)
+```
+```
+$ curl -i http://127.0.0.1:8001/scope -X POST -H 'Content-type: application/json' -d '{"url": "https://stacktitan.com"}'
+HTTP/1.1 201 Created
+Date: Wed, 03 Aug 2016 07:50:06 GMT
+Content-Type: application/json; charset=UTF8
+Transfer-Encoding: chunked
+Server: Jetty(9.3.z-SNAPSHOT)
+
+{"url":"https://stacktitan.com"}
+```
+
+#### DELETE /scope/:url
+Removes a URL from burp's scope, url should be a base64 encoded URL to remove from burp's scope.
+
+```
+$ curl -i http://127.0.0.1:8001/scope/aHR0cHM6Ly9zdGFja3RpdGFuLmNvbQ\=\= -X DELETE
+HTTP/1.1 204 No Content
+Date: Wed, 03 Aug 2016 07:51:47 GMT
+Content-Type: application/json; charset=UTF8
+Server: Jetty(9.3.z-SNAPSHOT)
+```
+
+#### GET /scanissues
+Get a list of all scan issues.
+
+```
+$ curl -i http://127.0.0.1:8001/scanissues
+HTTP/1.1 200 OK
+Date: Wed, 03 Aug 2016 07:54:29 GMT
+Content-Type: application/json; charset=UTF8
+Transfer-Encoding: chunked
+Server: Jetty(9.3.z-SNAPSHOT)
+
+[]
+```
+
+#### GET /scanissues/:url
+Given a base64 encoded URL, return the scan issues for that URL.
+
+```
+$ curl -i http://127.0.0.1:8001/scanissues/aHR0cHM6Ly9zdGFja3RpdGFuLmNvbQ\=\=
+HTTP/1.1 200 OK
+Date: Wed, 03 Aug 2016 07:55:29 GMT
+Content-Type: application/json; charset=UTF8
+Transfer-Encoding: chunked
+Server: Jetty(9.3.z-SNAPSHOT)
+
+[]
+```
+
+#### POST /scanissues
+Adds a new issue.
+
+Required Fields:
+val url: String, val host: String, val port: Int, val protocol: String, val name: String, val severity: String,
+                val confidence: String, val issue_background: String, val issue_detail: String,
+                val remediation_background: String, val remediation_detail: String, val http_messages: List<HttpRequestResponse>
+```
+url (string)
+host (string)
+port (int)
+protocol (string)
+name (string)
+severity (string)
+confidence (string)
+issue_background (string)
+issue_detail (string)
+remediation_background (string)
+remediation_detail (string)
+http_messages (array of objects):
+    request (object):
+        raw (string, base64)
+    response (object):
+        raw (string, base64)
+    highlight (string):
+    comment (string):
+```
+
+```
+curl -i http://127.0.0.1:8001/scanissues -X POST -H 'Content-type: application/json' -d '{"url": "https://stacktitan.com", "host": "stacktitan.com", "port": 443, "protocol": "https", "name": "beep", "severity": "Information", "confidence": "Certain", "issue_background": "many boops", "issue_detail": "few beep", "remediation_background": "dunno", "remediation_detail": "dunno", "http_messages": [{"request": {"raw": "R0VUIC8gSFRUUDEuMQ=="}, "response": {"raw": "R0VUIC8gSFRUUDEuMQ=="}}]}'
+```
