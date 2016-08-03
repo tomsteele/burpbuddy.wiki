@@ -84,10 +84,6 @@ Server: Jetty(9.3.z-SNAPSHOT)
 #### POST /scanissues
 Adds a new issue.
 
-Required Fields:
-val url: String, val host: String, val port: Int, val protocol: String, val name: String, val severity: String,
-                val confidence: String, val issue_background: String, val issue_detail: String,
-                val remediation_background: String, val remediation_detail: String, val http_messages: List<HttpRequestResponse>
 ```
 url (string)
 host (string)
@@ -111,4 +107,16 @@ http_messages (array of objects):
 
 ```
 curl -i http://127.0.0.1:8001/scanissues -X POST -H 'Content-type: application/json' -d '{"url": "https://stacktitan.com", "host": "stacktitan.com", "port": 443, "protocol": "https", "name": "beep", "severity": "Information", "confidence": "Certain", "issue_background": "many boops", "issue_detail": "few beep", "remediation_background": "dunno", "remediation_detail": "dunno", "http_messages": [{"request": {"raw": "R0VUIC8gSFRUUDEuMQ=="}, "response": {"raw": "R0VUIC8gSFRUUDEuMQ=="}}]}'
+```
+
+#### POST /spider
+Send a URL to burp's spider
+
+Required Fields:
+```
+url (string)
+```
+
+```
+curl -i http://127.0.0.1:8001/spider -X POST -H 'Content-type: application/json' -d '{"url": "https://stacktitan.com"}'
 ```
