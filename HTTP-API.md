@@ -1,3 +1,5 @@
+All requests should be sent using a `Content-Type` of `application/json`.
+
 #### GET /ping
 Returns 'PONG' if API is up
 ```
@@ -156,3 +158,87 @@ Server: Jetty(9.3.z-SNAPSHOT)
 
 {"domain":"stacktitan.com","expiration":"Oct 15, 2014 9:09:44 AM","path":"/","name":"SID","value":"192891pj2ijf90u129"}
 ```
+
+#### POST /scan/active
+Performs an active scan against the provided request.
+
+Required fields:
+```
+host (string)
+port (int)
+use_https (bool)
+request (string, base64)
+```
+
+#### GET /scan/active
+Returns a list of current active scan items.
+
+#### GET /scan/active/:id
+Returns a scan item by id.
+
+#### DELETE /scan/active/:id
+Stops the active scan item by id.
+
+#### POST /scan/passive
+Runs a passive scan against a request/response pair.
+
+Required fields:
+```
+host (string)
+port (int)
+use_https (bool)
+request (string, base64)
+response (string, base64)
+```
+
+#### POST /send/:tool
+Sends a request to a burp tool. Currently "intruder" and "repeater" are supported.
+
+Required fields:
+```
+host (string)
+port (int)
+use_https (bool)
+request (string, base64)
+```
+
+#### POST /alert
+Creates an alert in burp's UI.
+
+Required fields:
+```
+message (string)
+```
+
+#### GET /sitemap
+Returns the entire sitemap.
+
+#### GET /sitemap/:url
+Returns the sitemap matching the url provided, url should be base64 encoded.
+
+#### POST /sitemap
+Creates an entree in the sitemap.
+
+Required fields:
+```
+host (string)
+port (int)
+protocol (string)
+require (string, base64)
+```
+
+Optional fields:
+```
+response (string, base64)
+highlight (string)
+comment (string)
+```
+
+#### GET /proxyhistory
+Returns burp's proxy history.
+
+#### POST /proxy/intercept/enable
+Enabled proxy intercept.
+
+#### POST /proxy/intercept/disable
+Disable proxy intercept.
