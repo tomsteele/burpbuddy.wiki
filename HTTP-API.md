@@ -1,4 +1,4 @@
-All requests should be sent using a `Content-Type` of `application/json`.
+The majority of burp's extender API has been exposed via an HTTP API. All requests should be sent using a `Content-Type` of `application/json`.
 
 #### GET /ping
 Returns 'PONG' if API is up
