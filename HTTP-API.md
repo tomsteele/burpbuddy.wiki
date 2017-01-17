@@ -1,5 +1,25 @@
 The majority of burp's extender API has been exposed via an HTTP API. All requests should be sent using a `Content-Type` of `application/json`.
 
+## Configuring BurpBuddy
+
+After you've installed the `burpbuddy` extension, you can configure it via the new "BurpBuddy" tab in Burp Suite.
+
+Some options you may set include the IP and port BurpBuddy listens on as well as a number of hook URLs, described in the next section.
+
+## Register Hooks to Receive a Stream of Burp Requests, Responses, and Scan Issues
+
+This section describes how you can configure BurpBuddy to send Burp's stream of requests, responses, and scan issues to a service you control. 
+
+In the "BurpBuddy" tab in Burp there are a number of hook URL fields. These can be a comma separated list of URLs, and each time an event is fired inside of Burp, the item will be turned into JSON and sent over using a POST to the server you specify.
+
+If you're curious, this is implemented in the code [here](https://github.com/tomsteele/burpbuddy/blob/master/src/main/kotlin/burp/ScannerListener.kt#L17-L21).
+
+TODO: have subsections that give more detail and perhaps example responses from each endpoint, similar to how the 2.0 docs had.
+
+## API Calls to Access Burp Info or Initiate Burp Actions
+
+BurpBuddy exposes a number of API endpoints that allow you to access Burp's info or cause Burp to perform actions, such as adding or removing a URL from the target scope, performing an active scan, and more.
+
 #### GET /ping
 Returns 'PONG' if API is up
 ```
